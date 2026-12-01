@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:">
+  <title>Workspace</title>
+  <link rel="stylesheet" href="../../node_modules/@xterm/xterm/css/xterm.css">
+  <link rel="stylesheet" href="components/tokens.css">
+  <link rel="stylesheet" href="components/components.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- App switcher: the SSH client and isolated modules -->
+  <nav id="rail" aria-label="Приложения"></nav>
+
+  <div id="shell">
+  <header id="topbar">
+    <div class="logo">Workspace</div>
+    <form id="quick-connect" autocomplete="off">
+      <i data-icon="bolt"></i>
+      <input id="quick-input" type="text" spellcheck="false" placeholder="user@host:port">
+      <button type="submit" class="c-btn invert sm">Подключить</button>
+    </form>
+    <div class="grow"></div>
+    <button class="c-btn secondary" id="btn-new-session" title="Новая сессия (Ctrl+Shift+N)"><i data-icon="plus"></i>Сессия</button>
+    <button class="c-icon-btn surface" id="btn-toggle-sidebar" title="Боковая панель (Ctrl+Shift+B)"><i data-icon="sidebar"></i></button>
+    <button class="c-icon-btn surface" id="btn-theme" title="Тема"><i data-icon="moon"></i></button>
+    <button class="c-icon-btn surface" id="btn-settings" title="Настройки"><i data-icon="gear"></i></button>
+  </header>
+
+  <div id="main">
+    <aside id="sidebar" class="c-card">
+      <div class="side-head" id="side-switch"></div>
+
+      <section class="side-panel active" id="panel-sessions">
+        <div class="side-tools">
+          <div class="c-input-group grow"><i data-icon="search"></i><input id="session-search" class="c-input pill" type="search" placeholder="Поиск" spellcheck="false"></div>
+          <button class="c-icon-btn" id="btn-session-menu" title="Импорт и экспорт"><i data-icon="dots"></i></button>
+        </div>
+        <div id="session-tree" class="c-scroll" tabindex="0"></div>
+      </section>
+
+      <section class="side-panel" id="panel-sftp">
+        <div class="side-tools sftp-tools">
+          <button class="c-icon-btn" id="sftp-up" title="Вверх (Backspace)"><i data-icon="up"></i></button>
+          <button class="c-icon-btn" id="sftp-home" title="Домашняя папка"><i data-icon="home"></i></button>
+          <button class="c-icon-btn" id="sftp-refresh" title="Обновить (F5)"><i data-icon="refresh"></i></button>
+          <button class="c-icon-btn" id="sftp-mkdir" title="Новая папка"><i data-icon="folder-plus"></i></button>
+          <button class="c-icon-btn" id="sftp-upload" title="Загрузить на сервер"><i data-icon="upload"></i></button>
+          <button class="c-icon-btn" id="sftp-download" title="Скачать выбранное"><i data-icon="download"></i></button>
+        </div>
+        <form id="sftp-path-form"><input id="sftp-path" class="c-input mono" type="text" spellcheck="false" placeholder="/"></form>
+        <div id="sftp-body">
+          <div id="sftp-empty"></div>
+          <div id="sftp-list" class="c-scroll" tabindex="0"></div>
+          <div id="sftp-drop">Отпустите файлы, чтобы загрузить</div>
+        </div>
+        <div id="transfers"></div>
+      </section>
+    </aside>
+    <div id="splitter" title="Потяните, чтобы изменить ширину"></div>
+
+    <section id="workspace">
+      <div id="tabbar">
+        <div id="tabs"></div>
+        <button class="c-icon-btn surface" id="btn-tab-new" title="Новая сессия"><i data-icon="plus"></i></button>
+      </div>
+      <div id="stage">
+        <div id="welcome" class="c-card c-scroll"></div>
+        <div id="terminals" class="c-card console">
+          <div id="term-search" hidden>
+            <input id="term-search-input" class="c-input pill" type="text" placeholder="Найти" spellcheck="false">
+            <button class="c-icon-btn sm" id="term-search-prev" title="Предыдущее (Shift+Enter)"><i data-icon="chevron-up"></i></button>
+            <button class="c-icon-btn sm" id="term-search-next" title="Следующее (Enter)"><i data-icon="chevron-down"></i></button>
+            <button class="c-icon-btn sm" id="term-search-close" title="Закрыть (Esc)"><i data-icon="x"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  </div>
+
+  <!-- Isolated modules are loaded here in sandboxed frames -->
+  <div id="module-host" hidden></div>
+  <!-- Taskbar: SSH status on the left, mini player dock, notifications and clock on the right -->
+  <div id="taskbar">
+    <footer id="statusbar">
+      <span id="status-dot" class="c-dot"></span>
+      <span id="status-left">Готово</span>
+      <span class="grow"></span>
+      <span id="status-right" class="c-mono"></span>
+    </footer>
+    <div id="tray"></div>
+  </div>
+
+  <script src="../../node_modules/lucide/dist/umd/lucide.min.js"></script>
+  <script src="../../node_modules/@xterm/xterm/lib/xterm.js"></script>
+  <script src="../../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+  <script src="../../node_modules/@xterm/addon-web-links/lib/addon-web-links.js"></script>
+  <script src="../../node_modules/@xterm/addon-search/lib/addon-search.js"></script>
+  <script src="components/components.js"></script>
+  <script src="sessions.js"></script>
+  <script src="tabs.js"></script>
+  <script src="sftp.js"></script>
+  <script src="sites.js"></script>
+  <script src="tray.js"></script>
+  <script src="bitwarden.js"></script>
+  <script src="vpn.js"></script>
+  <script src="modules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

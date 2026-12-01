@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Задачи</title>
+  <link rel="stylesheet" href="todo.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Задачи</h1>
+      <p class="summary" id="summary">Загрузка…</p>
+    </div>
+    <div class="grow"></div>
+    <span class="save-state" id="save-state" aria-live="polite"></span>
+    <button class="btn primary" id="btn-new" title="Новая задача (N)">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Новая задача
+    </button>
+  </header>
+
+  <main class="board" id="board" aria-label="Доска задач"></main>
+
+  <footer class="hints">
+    <span><kbd>N</kbd> новая задача</span>
+    <span><kbd>Enter</kbd> изменить</span>
+    <span><kbd>Alt</kbd>+<kbd>←</kbd><kbd>→</kbd> сменить статус</span>
+    <span><kbd>Alt</kbd>+<kbd>↑</kbd><kbd>↓</kbd> порядок</span>
+    <span><kbd>Del</kbd> удалить</span>
+    <span>Карточки можно перетаскивать мышью</span>
+  </footer>
+
+  <div class="toast" id="toast" hidden><span id="toast-text"></span><button id="toast-undo">Отменить</button></div>
+
+  <script src="todo.js"></script>
+</body>
+</html>

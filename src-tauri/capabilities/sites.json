@@ -1,0 +1,8 @@
+{
+  "identifier": "sites",
+  "description": "Web sites in the rail: their pages may only report notifications and app-switch hotkeys",
+  "webviews": ["site-*"],
+  "local": false,
+  "remote": { "urls": ["https://*", "http://*"] },
+  "permissions": ["sitebridge:allow-notify", "sitebridge:allow-hotkey"]
+}

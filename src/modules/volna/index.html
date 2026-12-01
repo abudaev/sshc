@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Волна</title>
+  <link rel="stylesheet" href="volna.css">
+</head>
+<body>
+  <!-- Sign in -->
+  <section id="login" hidden>
+    <div class="login-card">
+      <div class="mark" aria-hidden="true"><i></i><i></i><i></i></div>
+      <h1>Волна</h1>
+      <p class="muted">Музыка из вашей Яндекс Музыки: Моя волна подбирает треки под вас</p>
+
+      <div id="login-start">
+        <button class="btn primary" id="btn-login">Войти через Яндекс ID</button>
+      </div>
+
+      <div id="login-code" hidden>
+        <p>Откройте страницу подтверждения и введите код</p>
+        <div class="code" id="user-code" title="Нажмите, чтобы скопировать"></div>
+        <div class="row">
+          <button class="btn primary" id="btn-open-device">Открыть ya.ru/device</button>
+          <button class="btn ghost" id="btn-copy-code">Скопировать код</button>
+        </div>
+        <p class="muted waiting"><span class="spinner"></span>Ждём подтверждения…</p>
+        <button class="btn link" id="btn-login-cancel">Отмена</button>
+      </div>
+
+      <p class="error" id="login-error" hidden></p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <section id="app" hidden>
+    <header id="topbar">
+      <div class="brand"><div class="mark sm" aria-hidden="true"><i></i><i></i><i></i></div>Волна</div>
+      <div class="grow"></div>
+      <div class="user">
+        <span class="avatar" id="avatar"></span>
+        <span id="user-name"></span>
+        <span class="plus" id="user-plus" hidden>Плюс</span>
+        <button class="icon-btn" id="btn-logout" title="Выйти" aria-label="Выйти"><svg><use href="#i-logout"/></svg></button>
+      </div>
+    </header>
+
+    <main>
+      <div id="wave">
+        <canvas id="wave-canvas" aria-hidden="true"></canvas>
+        <div class="wave-content">
+          <button id="wave-play" class="wave-play" aria-label="Слушать Мою волну">
+            <svg class="i-play"><use href="#i-play"/></svg>
+            <svg class="i-pause"><use href="#i-pause"/></svg>
+          </button>
+          <h2>Моя волна</h2>
+          <div id="wave-now" class="wave-now">
+            <span class="hint">Бесконечный поток музыки, подобранной для вас</span>
+          </div>
+        </div>
+      </div>
+
+      <section id="up-next" hidden>
+        <h3>Далее в волне</h3>
+        <ol id="up-next-list"></ol>
+      </section>
+
+      <p class="error banner" id="app-error" hidden></p>
+    </main>
+
+    <footer id="player" class="empty">
+      <div class="p-track">
+        <div class="p-cover"><img id="p-cover" alt=""></div>
+        <div class="p-meta">
+          <div class="p-title" id="p-title">Ничего не играет</div>
+          <div class="p-artist" id="p-artist">Включите Мою волну</div>
+        </div>
+      </div>
+
+      <div class="p-center">
+        <div class="p-controls">
+          <button class="icon-btn" id="btn-dislike" title="Не нравится" aria-label="Не нравится"><svg><use href="#i-dislike"/></svg></button>
+          <button class="icon-btn" id="btn-prev" title="Предыдущий" aria-label="Предыдущий"><svg><use href="#i-prev"/></svg></button>
+          <button class="icon-btn play" id="btn-play" title="Играть" aria-label="Играть">
+            <svg class="i-play"><use href="#i-play"/></svg>
+            <svg class="i-pause"><use href="#i-pause"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-next" title="Следующий" aria-label="Следующий"><svg><use href="#i-next"/></svg></button>
+          <button class="icon-btn" id="btn-like" title="Нравится" aria-label="Нравится"><svg><use href="#i-heart"/></svg></button>
+        </div>
+        <div class="p-progress">
+          <span id="t-cur">0:00</span>
+          <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Позиция">
+          <span id="t-dur">0:00</span>
+        </div>
+      </div>
+
+      <div class="p-volume">
+        <button class="icon-btn" id="btn-mute" title="Звук" aria-label="Звук"><svg><use href="#i-volume"/></svg></button>
+        <input type="range" id="volume" min="0" max="100" value="80" aria-label="Громкость">
+      </div>
+    </footer>
+  </section>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 6.2v11.6a.8.8 0 0 0 1.2.7l8.6-5.8a.8.8 0 0 0 0-1.4L6.2 5.5A.8.8 0 0 0 5 6.2z" fill="currentColor"/><rect x="16.5" y="5" width="2.5" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 6.2v11.6a.8.8 0 0 1-1.2.7l-8.6-5.8a.8.8 0 0 1 0-1.4l8.6-5.8a.8.8 0 0 1 1.2.7z" fill="currentColor"/><rect x="5" y="5" width="2.5" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z" fill="currentColor"/></symbol>
+    <symbol id="i-dislike" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.4 6.4l11.2 11.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 5h3.5A1.5 1.5 0 0 1 19 6.5v11a1.5 1.5 0 0 1-1.5 1.5H14M10 8l-4 4 4 4M6 12h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <script src="volna.js"></script>
+</body>
+</html>

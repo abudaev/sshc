@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Заметки</title>
+  <link rel="stylesheet" href="notes.css">
+</head>
+<body>
+  <aside id="side">
+    <header class="side-head">
+      <h1>Заметки</h1>
+      <span class="grow"></span>
+      <button class="icon-btn accent" id="btn-new" title="Новая заметка (Alt+N)" aria-label="Новая заметка" data-icon="plus"></button>
+    </header>
+    <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Поиск" spellcheck="false" autocomplete="off"></label>
+    <div id="list" role="listbox" aria-label="Список заметок" tabindex="0"></div>
+  </aside>
+  <main id="pane">
+    <div id="toolbar" role="toolbar" aria-label="Форматирование"></div>
+    <div id="link-pop" hidden>
+      <input id="link-input" type="text" placeholder="https://…" spellcheck="false" autocomplete="off" aria-label="Адрес ссылки">
+      <button id="link-ok" class="btn">Применить</button>
+      <button id="link-remove" class="btn ghost">Убрать</button>
+    </div>
+    <div id="doc">
+      <div id="sheet">
+        <input id="title" type="text" placeholder="Без названия" spellcheck="false" autocomplete="off" aria-label="Заголовок заметки">
+        <div id="editor" contenteditable="true" spellcheck="true" aria-label="Текст заметки" data-placeholder="Начните писать… Подсказка: «# » — заголовок, «- » — список, «[] » — чек-лист, «> » — цитата"></div>
+      </div>
+      <div id="empty" hidden>
+        <span data-icon="note"></span>
+        <p>Заметок пока нет</p>
+        <button class="btn primary" id="btn-new-empty">Создать заметку</button>
+      </div>
+    </div>
+    <footer id="status"><span id="meta"></span><span class="grow"></span><span id="save-state"></span></footer>
+  </main>
+  <div id="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo" class="btn ghost">Отменить</button></div>
+  <script src="notes.js"></script>
+</body>
+</html>
